@@ -14,7 +14,7 @@
     <!-- 版本属性 -->
     <lombok-version>1.18.44</lombok-version>
     <fastjson2.version>2.0.52</fastjson2.version>
-    <main.class>com.litongjava.uni.UniServerApp</main.class>
+    <main.class>nexus.io.platform.uni.UniServerApp</main.class>
   </properties>
 
   <dependencies>
