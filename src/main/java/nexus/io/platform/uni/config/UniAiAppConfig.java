@@ -21,7 +21,7 @@ public class UniAiAppConfig {
     if (r != null) {
       TTSHandler ttsHandler = new TTSHandler();
       r.add("/api/manim/tts", ttsHandler);
-      r.add("/tts", ttsHandler);
+      r.add("/api/tts", ttsHandler);
       
       //EmptyTTSHandler emptyTTSHandler = new EmptyTTSHandler();
       r.add("/api/mv/tts", ttsHandler);
