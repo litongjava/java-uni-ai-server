@@ -17,7 +17,7 @@ import nexus.io.tio.http.server.handler.HttpRequestHandler;
 
 public class VideoUploadHandler implements HttpRequestHandler {
   private static final String TOKEN = System.getenv().getOrDefault("VIDEO_UPLOAD_TOKEN", "123456");
-  private static final Path DIRECTORY = Path.of(UniConsts.DATA_DIR, "videos");
+  static final Path DIRECTORY = Path.of(UniConsts.DATA_DIR, "videos");
 
   private static final long MAX_SIZE = 1L << 30;
   private static final Path PARTS = DIRECTORY.resolve(".parts");
@@ -54,7 +54,12 @@ public class VideoUploadHandler implements HttpRequestHandler {
     Files.createDirectories(DIRECTORY);
     String name = UUID.randomUUID() + ".mp4";
     Files.write(DIRECTORY.resolve(name), data, StandardOpenOption.CREATE_NEW);
-    return HttpResponse.json(request, Map.of("filename", name, "size", data.length));
+    return receipt(request, name, data.length);
+  }
+
+  private HttpResponse receipt(HttpRequest request, String name, int size) {
+    return HttpResponse.json(request, Map.of("filename", name, "size", size,
+        "url", "https://tts.study11.ai/videos/" + name));
   }
 
   private static boolean isMp4(byte[] data) {
@@ -103,6 +108,6 @@ public class VideoUploadHandler implements HttpRequestHandler {
     }
     String name = id + ".mp4";
     Files.move(part, DIRECTORY.resolve(name));
-    return HttpResponse.json(request, Map.of("filename", name, "size", Math.toIntExact(size)));
+    return receipt(request, name, Math.toIntExact(size));
   }
 }

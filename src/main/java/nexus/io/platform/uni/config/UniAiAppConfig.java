@@ -6,6 +6,7 @@ import nexus.io.platform.uni.consts.UniConsts;
 import nexus.io.platform.uni.handler.SubtitleHandler;
 import nexus.io.platform.uni.handler.TTSHandler;
 import nexus.io.platform.uni.handler.TTSStreamHandler;
+import nexus.io.platform.uni.handler.VideoFileHandler;
 import nexus.io.platform.uni.handler.VideoUploadHandler;
 import nexus.io.tio.boot.server.TioBootServer;
 import nexus.io.tio.http.server.router.HttpRequestRouter;
@@ -30,6 +31,7 @@ public class UniAiAppConfig {
       SubtitleHandler subtitleHandler = new SubtitleHandler();
       r.add("/subtitle", subtitleHandler);
       r.add("/api/upload", new VideoUploadHandler());
+      r.add("/videos/**", new VideoFileHandler());
       
       TTSStreamHandler ttsStreamHandler = new TTSStreamHandler();
       r.add("/api/mv/tts/stream", ttsStreamHandler);
