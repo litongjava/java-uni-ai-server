@@ -50,7 +50,8 @@ public final class R2VideoStore {
 
   public String upload(String key, RequestBody body, long size) throws IOException, InterruptedException {
     // The precondition belongs on PUT itself: two render jobs can finish at the same time.
-    PutObjectRequest put = PutObjectRequest.builder().bucket(BUCKET).key(key).contentType("video/mp4")
+    String mediaType = key.endsWith(".jpg") ? "image/jpeg" : "video/mp4";
+    PutObjectRequest put = PutObjectRequest.builder().bucket(BUCKET).key(key).contentType(mediaType)
         .overrideConfiguration(c -> c.putHeader("If-None-Match", "*")).build();
     String etag = client().putObject(put, body).eTag();
     String url = "https://study11.ai/videos/" + key;
@@ -69,7 +70,7 @@ public final class R2VideoStore {
           reason = "HTTP " + response.statusCode();
         } else if (!Long.toString(size).equals(headers.firstValue("Content-Length").orElse(""))) {
           reason = "size mismatch";
-        } else if (!"video/mp4".equals(headers.firstValue("Content-Type").orElse(""))) {
+        } else if (!mediaType.equals(headers.firstValue("Content-Type").orElse(""))) {
           reason = "invalid content type";
         } else if (etag == null || !etag.equals(headers.firstValue("ETag").orElse(""))) {
           reason = "ETag mismatch";
@@ -85,7 +86,7 @@ public final class R2VideoStore {
 
   public static final class VerificationException extends IOException {
     VerificationException(String reason) {
-      super("R2 stored the video but public verification failed: " + reason);
+      super("R2 stored the file but public verification failed: " + reason);
     }
   }
 }

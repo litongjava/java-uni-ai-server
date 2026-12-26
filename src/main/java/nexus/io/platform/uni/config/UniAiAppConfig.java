@@ -3,6 +3,7 @@ package nexus.io.platform.uni.config;
 import java.io.File;
 
 import nexus.io.platform.uni.consts.UniConsts;
+import nexus.io.platform.uni.handler.DeployHandler;
 import nexus.io.platform.uni.handler.SubtitleHandler;
 import nexus.io.platform.uni.handler.TTSHandler;
 import nexus.io.platform.uni.handler.TTSStreamHandler;
@@ -30,7 +31,12 @@ public class UniAiAppConfig {
       
       SubtitleHandler subtitleHandler = new SubtitleHandler();
       r.add("/subtitle", subtitleHandler);
-      r.add("/api/upload", new VideoUploadHandler());
+      VideoUploadHandler upload = new VideoUploadHandler();
+      r.add("/api/upload", upload);
+      r.add("/api/upload/image", upload);
+      DeployHandler deploy = new DeployHandler();
+      r.add("/api/deploy", deploy);
+      r.add("/api/deploy/status", deploy);
       r.add("/videos/**", new VideoFileHandler());
       
       TTSStreamHandler ttsStreamHandler = new TTSStreamHandler();
